@@ -1,0 +1,43 @@
+name: llm_1p3b_allreduce
+# Mimics the traffic shape of a 1.3B-parameter transformer synchronous all-reduce
+# at fp16 gradients, split across 8 ranks. Message size below is per-rank.
+num_ranks: 8
+link_bandwidth_gbps: 100.0
+link_base_latency_us: 2.0
+link_queue_depth_bytes: 1572864
+
+# 1.3e9 params * 2 bytes (fp16) ≈ 2.6 GiB total -> ~325 MiB per rank per all-reduce
+message_bytes: 340787200
+chunk_bytes: 131072
+
+op: allreduce
+algo: ring
+num_iterations: 10
+
+trace_sample_every_us: 100
+
+host:
+  numa_pin: 1
+  cpu_affinity: 2
+  qp_batch: 16
+  zero_copy: 1
+
+dcqcn:
+  kmin_bytes: 49152
+  kmax_bytes: 163840
+  pmax: 0.02
+  alpha_init: 0.5
+  g: 0.00390625
+  rate_ai_gbps: 8.0
+  pfc_threshold_bytes: 262144
+  pfc_resume_bytes: 98304
+
+stragglers:
+  - [3, 30.0]       # one rank 30us slower per step (compute-side)
+
+incast_phase: false
+seed: 2026
+
+tags:
+  workload: "1.3B transformer synchronous all-reduce"
+  precision: fp16

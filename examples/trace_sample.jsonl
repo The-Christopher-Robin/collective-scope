@@ -1,0 +1,16 @@
+{"ev":"header","num_ranks":4,"bandwidth_gbps":100.0,"message_bytes":4194304,"iterations":3,"algo":"ring","op":"allreduce"}
+{"ev":"step_begin","t_us":0.000,"iter":0,"step":0,"phase":"ring"}
+{"ev":"ecn_mark","t_us":2.000,"src":0,"dst":1,"queue_bytes":65536.000}
+{"ev":"cnp","t_us":4.500,"src":0,"dst":1,"rate_gbps":75.000}
+{"ev":"step_end","t_us":91.200,"iter":0,"step":0,"phase":"ring","dur_us":91.200}
+{"ev":"step_begin","t_us":91.200,"iter":0,"step":1,"phase":"ring"}
+{"ev":"pfc_pause","t_us":92.000,"src":1,"dst":0,"queue_bytes":210000.000,"pause_us":12.500}
+{"ev":"step_end","t_us":180.100,"iter":0,"step":1,"phase":"ring","dur_us":88.900}
+{"ev":"collective_complete","t_us":540.100,"iter":0,"latency_us":540.100}
+{"ev":"collective_complete","t_us":545.300,"iter":1,"latency_us":545.300}
+{"ev":"collective_complete","t_us":551.400,"iter":2,"latency_us":551.400}
+{"ev":"rank_summary","rank":0,"ecn_marks":1,"pfc_pauses":0,"p50_us":90.000,"p95_us":95.000,"p99_us":97.000}
+{"ev":"rank_summary","rank":1,"ecn_marks":0,"pfc_pauses":1,"p50_us":90.000,"p95_us":105.000,"p99_us":120.000}
+{"ev":"rank_summary","rank":2,"ecn_marks":0,"pfc_pauses":0,"p50_us":90.000,"p95_us":94.000,"p99_us":96.000}
+{"ev":"rank_summary","rank":3,"ecn_marks":0,"pfc_pauses":0,"p50_us":90.000,"p95_us":94.000,"p99_us":96.000}
+{"ev":"final","bus_bw_gbps":92.500,"iterations":3}

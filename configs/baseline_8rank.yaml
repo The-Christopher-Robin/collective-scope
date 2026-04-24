@@ -1,0 +1,36 @@
+name: baseline_8rank
+num_ranks: 8
+link_bandwidth_gbps: 100.0
+link_base_latency_us: 2.0
+link_queue_depth_bytes: 1048576
+
+message_bytes: 67108864   # 64 MiB per rank
+chunk_bytes: 65536        # simulation slot; represents a batched NIC descriptor
+
+op: allreduce
+algo: ring
+num_iterations: 10
+
+trace_sample_every_us: 50
+
+host:
+  numa_pin: 1
+  cpu_affinity: 1
+  qp_batch: 8
+  zero_copy: 1
+
+dcqcn:
+  kmin_bytes: 32768
+  kmax_bytes: 122880
+  pmax: 0.01
+  alpha_init: 0.5
+  g: 0.00390625
+  rate_ai_gbps: 5.0
+  pfc_threshold_bytes: 204800
+  pfc_resume_bytes: 81920
+
+seed: 42
+
+tags:
+  fabric: 100gbe_roce
+  note: "clean baseline on homogeneous 100GbE RoCEv2 fabric"

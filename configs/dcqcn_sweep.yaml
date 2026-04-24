@@ -1,0 +1,40 @@
+name: dcqcn_sweep
+num_ranks: 8
+link_bandwidth_gbps: 100.0
+link_base_latency_us: 2.0
+link_queue_depth_bytes: 1048576
+
+message_bytes: 67108864
+chunk_bytes: 65536
+
+op: allreduce
+algo: ring
+num_iterations: 15
+
+trace_sample_every_us: 50
+
+host:
+  numa_pin: 1
+  cpu_affinity: 1
+  qp_batch: 16
+  zero_copy: 1
+
+dcqcn:
+  kmin_bytes: 32768
+  kmax_bytes: 122880
+  pmax: 0.01
+  alpha_init: 0.5
+  g: 0.00390625
+  rate_ai_gbps: 5.0
+  pfc_threshold_bytes: 204800
+  pfc_resume_bytes: 81920
+
+slow_links:
+  - [2, 3, 40.0]    # one slow link at 40 Gbps to stress congestion
+
+incast_phase: true
+seed: 11
+
+tags:
+  fabric: 100gbe_roce_mixed
+  scenario: "dcqcn AI sweep with one 40Gbps slow link and incast phase"
