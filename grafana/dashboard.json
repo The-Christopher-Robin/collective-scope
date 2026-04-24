@@ -1,0 +1,94 @@
+{
+  "title": "CollectiveScope - RDMA/NCCL Fabric",
+  "uid": "collective-scope",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "10s",
+  "timezone": "browser",
+  "tags": ["collective-scope", "rdma", "nccl"],
+  "time": { "from": "now-6h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "run",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "query": "label_values(collective_scope_bus_bandwidth_gbps, run)",
+        "includeAll": true,
+        "multi": true
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Bus bandwidth (Gb/s)",
+      "type": "stat",
+      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "collective_scope_bus_bandwidth_gbps{run=~\"$run\"}",
+          "legendFormat": "{{run}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "p99 iter latency (us)",
+      "type": "timeseries",
+      "gridPos": { "h": 5, "w": 8, "x": 8, "y": 0 },
+      "targets": [
+        {
+          "expr": "collective_scope_iter_latency_us_p99{run=~\"$run\"}",
+          "legendFormat": "{{run}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "ECN marks / PFC pauses",
+      "type": "timeseries",
+      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 0 },
+      "targets": [
+        {
+          "expr": "collective_scope_ecn_marks_total{run=~\"$run\"}",
+          "legendFormat": "ecn {{run}}",
+          "refId": "A"
+        },
+        {
+          "expr": "collective_scope_pfc_pauses_total{run=~\"$run\"}",
+          "legendFormat": "pfc {{run}}",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Per-rank step p99 (us)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "targets": [
+        {
+          "expr": "collective_scope_rank_step_latency_us_p99{run=~\"$run\"}",
+          "legendFormat": "r{{rank}} {{run}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Stragglers flagged",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "targets": [
+        {
+          "expr": "sum by (run) (collective_scope_straggler{run=~\"$run\"})",
+          "legendFormat": "{{run}}",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}
